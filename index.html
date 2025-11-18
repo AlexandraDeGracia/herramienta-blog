@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Blog – Buses del Sistema y Tarjetas de Expansión</title>
+
+    <style>
+        /* Layout general: el cuerpo ocupa el 100vh y usa columna flex */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        body { 
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;            /* permite footer al final */
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #e9f5ec;
+            color: #222;
+        }
+
+        /* ENCABEZADO estilo blog */
+        header { 
+            background: linear-gradient(135deg, #007a3d, #004e29);
+            color: white; 
+            padding: 40px 20px; 
+            text-align: center; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 30px;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        /* MENÚ (sticky arriba) */
+        nav { 
+            background: white;
+            padding: 12px; 
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        nav button { 
+            background: #007a3d; 
+            color: white; 
+            border: none; 
+            padding: 10px 18px; 
+            border-radius: 20px; 
+            cursor: pointer; 
+            font-weight: 700; 
+            transition: transform .18s ease, background .18s ease;
+        }
+
+        nav button:hover { 
+            background: #005f2e; 
+            transform: translateY(-2px);
+        }
+
+        /* MAIN content area se expande (evita que el footer flote sobre la pantalla) */
+        main {
+            flex: 1;                 /* ocupa el espacio disponible entre nav y footer */
+            padding: 30px 16px;
+            box-sizing: border-box;
+        }
+
+        /* Secciones estilo tarjetas (contenido) */
+        .page {
+            display: none; 
+            max-width: 900px; 
+            margin: 24px auto; 
+            background: white; 
+            padding: 28px; 
+            border-radius: 12px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+            animation: fadeIn .36s ease;
+        }
+
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 { 
+            color: #00773a;
+            margin-top: 0;
+        }
+
+        p { line-height: 1.6; color: #333; }
+
+        img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+            margin: 18px 0;
+        }
+
+        /* FOOTER: normal (no fixed). Se queda abajo si la página es corta */
+        footer { 
+            background: #004e29; 
+            color: white; 
+            padding: 18px; 
+            text-align: center; 
+            font-size: 14px;
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 600px) {
+            header h1 { font-size: 20px; }
+            nav button { padding: 8px 12px; font-size: 14px; }
+            .page { margin: 16px; padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Blog Académico<br>Buses del Sistema y Tarjetas de Expansión</h1>
+</header>
+
+<nav>
+    <button onclick="mostrarPagina('pagina1')">Introducción</button>
+    <button onclick="mostrarPagina('pagina2')">Objetivo</button>
+    <button onclick="mostrarPagina('pagina3')">Desarrollo</button>
+    <button onclick="mostrarPagina('pagina4')">Estudio de Caso</button>
+    <button onclick="mostrarPagina('pagina5')">Conclusiones</button>
+    <button onclick="mostrarPagina('pagina6')">Referencias</button>
+</nav>
+
+<main>
+<main>
+
+<!-- Página 1 -->
+<section id="pagina1" class="page active">
+    <h2>Página 1: Introducción</h2>
+            <p>La arquitectura de un computador está formada por múltiples componentes que trabajan de manera conjunta para ejecutar programas y procesar información. Dentro de estos elementos destacan los buses del sistema y las tarjetas de expansión, ya que permiten la comunicación entre el procesador, la memoria y los dispositivos periféricos. 
+
+El estudio de estos componentes es esencial para comprender cómo fluye la información dentro del hardware y cómo esta interacción afecta directamente al software. Para los desarrolladores, tener nociones claras de buses y tarjetas ayuda a diseñar aplicaciones compatibles, eficientes y optimizadas, evitando problemas de rendimiento, incompatibilidades o cuellos de botella. 
+
+Este sitio web presenta una exploración detallada de estos conceptos mediante contenido técnico, ejemplos gráficos y un estudio de caso aplicado al desarrollo y ejecución de software. </p>
+
+    <div style="text-align: center;">
+        <img src="imagen/captura.png" alt="Captura" width="400">
+    </div>
+</section>
+<!-- Página 2 (la válida del menú) -->
+<section id="pagina2" class="page">
+    <h2>Página 2: Objetivo</h2>
+    <p>
+        El objetivo principal de este trabajo es comprender cómo los buses del sistema y las tarjetas de expansión influyen directamente en la interacción entre el hardware y el software dentro de un entorno de desarrollo. Esto implica analizar cómo fluye la información dentro del computador, cómo se comunican los componentes entre sí y cómo estas interacciones afectan el rendimiento y la compatibilidad del software.
+        <br><br>
+        Este estudio busca resaltar que el desarrollo de software no ocurre de manera aislada, ya que toda aplicación depende del hardware para ejecutarse correctamente. Por ello, el propósito incluye:
+        <br><br>
+        • Identificar la relación directa entre hardware y software, especialmente en procesos que requieren alto rendimiento como gráficos, video en tiempo real o manejo de datos masivos.<br>
+        • Comprender cómo los buses del sistema (datos, direcciones y control) influyen en la ejecución de aplicaciones, considerando que su velocidad y ancho determinan la capacidad de transferencia de información.<br>
+        • Reconocer la importancia de las tarjetas de expansión para ampliar las funciones de un equipo y entender cómo su correcta elección y compatibilidad impactan en el funcionamiento del software.<br>
+        • Destacar la necesidad de que un desarrollador evalúe las características del hardware antes de diseñar o implementar un programa, evitando errores, incompatibilidades y cuellos de botella.
+        <br><br>
+        En síntesis, esta página tiene como propósito establecer la base conceptual para entender que un buen software depende de un buen hardware, y que conocer la arquitectura del computador es fundamental en cualquier entorno profesional de desarrollo.
+    </p>
+
+    <div style="text-align: center;">
+        <img src="imagen/2image.png" alt="Captura" width="400">
+    </div>
+</section>
+
+<!-- Página 2 duplicada (se renombra a pagina2b SIN borrar contenido) -->
+<section id="pagina2b" class="page">
+    <h2>Página 2: Objetivo (versión extendida)</h2>
+     <p>
+        El objetivo principal de este trabajo es comprender cómo los buses del sistema y las tarjetas de expansión influyen directamente en la interacción entre el hardware y el software dentro de un entorno de desarrollo. Esto implica analizar cómo fluye la información dentro del computador, cómo se comunican los componentes entre sí y cómo estas interacciones afectan el rendimiento y la compatibilidad del software.
+        <br><br>
+        Este estudio busca resaltar que el desarrollo de software no ocurre de manera aislada, ya que toda aplicación depende del hardware para ejecutarse correctamente. Por ello, el propósito incluye:
+        <br><br>
+        • Identificar la relación directa entre hardware y software, especialmente en procesos que requieren alto rendimiento como gráficos, video en tiempo real o manejo de datos masivos.<br>
+        • Comprender cómo los buses del sistema (datos, direcciones y control) influyen en la ejecución de aplicaciones, considerando que su velocidad y ancho determinan la capacidad de transferencia de información.<br>
+        • Reconocer la importancia de las tarjetas de expansión para ampliar las funciones de un equipo y entender cómo su correcta elección y compatibilidad impactan en el funcionamiento del software.<br>
+        • Destacar la necesidad de que un desarrollador evalúe las características del hardware antes de diseñar o implementar un programa, evitando errores, incompatibilidades y cuellos de botella.
+        <br><br>
+        En síntesis, esta página tiene como propósito establecer la base conceptual para entender que un buen software depende de un buen hardware, y que conocer la arquitectura del computador es fundamental en cualquier entorno profesional de desarrollo.
+    </p>
+
+
+    <div style="text-align: center;">
+        <img src="imagen/2image.png" alt="Captura" width="400">
+    </div>
+</section>
+
+<!-- Página 3 -->
+<section id="pagina3" class="page">
+    <h2>Página 3: Desarrollo de Contenidos</h2>
+<p><strong>1. Buses del Sistema</strong></p>
+
+    <p>
+        Funcionan como "autopistas digitales" que permiten que el procesador, la memoria RAM y los dispositivos periféricos se comuniquen entre sí. Están compuestos por líneas eléctricas agrupadas que transmiten datos, direcciones y señales de control.
+        <br><br>
+        
+
+    <p><strong>• Bus de Datos</strong></p>
+    <p>
+        Es el bus encargado de transportar la información cruda que se procesa en el sistema. Su función principal es transferir datos entre el procesador, la memoria y los dispositivos.
+        <br><br>
+        <strong>Características importantes:</strong><br>
+        • Su ancho se mide en bits (8, 16, 32, 64 bits, etc.).<br>
+        • Mientras más ancho sea, mayor cantidad de datos puede enviarse simultáneamente.<br>
+        • Afecta directamente la velocidad de procesamiento.<br>
+        • Un bus de datos limitado puede generar cuellos de botella.<br><br>
+        <strong>Ejemplo:</strong> Un procesador moderno de 64 bits puede manejar bloques de información mucho más grandes que uno de 32 bits, permitiendo un rendimiento más elevado en aplicaciones pesadas.
+    </p>
+     <div style="text-align: center;">
+        <img src="imagen/3image.png" alt="Captura" width="400">
+    </div>
+
+    <p><strong>• Bus de Direcciones</strong></p>
+    <p>
+        Este bus indica dónde se encuentran los datos que deben ser leídos o escritos. Su función es señalar posiciones de memoria específicas o dispositivos conectados.
+        <br><br>
+        <strong>Características clave:</strong><br>
+        • También se mide en bits.<br>
+        • Determina cuánta memoria puede direccionar el sistema.<br>
+        • Un bus de direcciones de 32 bits puede manejar hasta 4 GB; uno de 64 bits, cantidades muchísimo mayores.<br><br>
+        <strong>Ejemplo:</strong> Cuando una aplicación necesita un archivo, el procesador utiliza el bus de direcciones para ubicar la posición exacta en la RAM donde se encuentra.
+    </p>
+       <div style="text-align: center;">
+        <img src="imagen/4image.png" alt="Captura" width="400">
+    </div>
+
+    <p><strong>• Bus de Control</strong></p>
+    <p>
+        Se encarga de enviar señales de sincronización y supervisión. Su función es regular y coordinar cómo se realiza la comunicación entre los componentes.
+        <br><br>
+        <strong>Incluye señales de:</strong><br>
+        • Lectura (READ)<br>
+        • Escritura (WRITE)<br>
+        • Interrupciones (IRQ)<br>
+        • Confirmación de operaciones<br>
+        • Habilitación o deshabilitación de dispositivos<br><br>
+        <strong>Características:</strong><br>
+        • No transporta datos, sino órdenes y estados.<br>
+        • Garantiza que las comunicaciones ocurran sin conflictos.<br>
+        • Coordina el funcionamiento interno del procesador.<br><br>
+        <strong>Ejemplo:</strong> Cuando un dispositivo requiere atención inmediata, envía una interrupción a través del bus de control para que el CPU responda.
+    </p>
+    <div style="text-align: center;">
+        <img src="imagen/5image.png" alt="Captura" width="400">
+    </div>
+<p><strong>• Tarjetas de Expansión, Memoria y Periféricos</strong></p>
+<p>
+    Las tarjetas de expansión amplían funciones del computador y dependen del bus del sistema, la memoria y los periféricos para funcionar correctamente.
+    <br><br>
+
+    <strong>Tipos de Tarjetas:</strong><br>
+    • <strong>Video (GPU):</strong> PCIe x16, usan VRAM, procesan gráficos y reducen carga del CPU.<br>
+    • <strong>Red (Ethernet/WiFi):</strong> PCI/PCIe/M.2, permiten la conexión con redes.<br>
+    • <strong>Sonido:</strong> mejoran la calidad de audio y se conectan con micrófonos y bocinas.<br>
+    • <strong>Almacenamiento:</strong> (SATA/NVMe/RAID) para conectar SSD/HDD y mejorar velocidad de lectura/escritura.<br>
+    • <strong>Captura de video:</strong> reciben señales externas y requieren alto ancho de banda.<br><br>
+
+    <strong>Relación con Memoria y Periféricos:</strong><br>
+    • Requieren buses rápidos para transferir datos eficientemente.<br>
+    • Algunas tarjetas usan memoria propia (VRAM) y también acceden a la RAM del sistema.<br>
+    • Se comunican con periféricos como routers, cámaras, teclados, bocinas, etc.<br>
+    • Una mala combinación de hardware puede causar lentitud o fallos.<br><br>
+
+    <strong>Impacto en el Software:</strong><br>
+    • <strong>Rendimiento:</strong> buses lentos o tarjetas débiles reducen la velocidad de los programas.<br>
+    • <strong>Compatibilidad:</strong> ciertos programas requieren hardware específico (ej. CUDA).<br>
+    • <strong>Estabilidad:</strong> drivers incorrectos o buses saturados provocan errores o bloqueos.<br><br>
+
+    <strong>Casos Típicos:</strong><br>
+    • <strong>Cuello de botella:</strong> una GPU potente instalada en una ranura PCIe x4 reduce drásticamente su rendimiento.<br>
+    • <strong>Incompatibilidad:</strong> un software exige mucha VRAM y la tarjeta no cumple el requisito.<br>
+    • <strong>Saturación del bus:</strong> demasiadas tarjetas conectadas al mismo bus pueden causar fallos en tiempo real.<br>
+</p>
+</section>
+
+<!-- Página 4 -->
+<section id="pagina4" class="page">
+    <h2>Página 4: Estudio de Caso</h2>
+  <p><strong>Caso 2: Fallos de comunicación por saturación del bus de datos</strong></p>
+
+    <p>
+        Durante las pruebas de un sistema que procesa video en tiempo real, se detectó una lentitud anormal porque varios dispositivos de expansión estaban compartiendo el mismo bus. Esto generó un cuello de botella que afectó directamente la transferencia de datos.
+        <br><br>
+
+        <strong>Relación entre la arquitectura de buses y el problema:</strong><br>
+        El bus de datos es responsable de transportar información entre componentes como la CPU, la memoria y las tarjetas de expansión. Cuando múltiples tarjetas —como video, sonido o red— utilizan simultáneamente el mismo bus, este puede saturarse.  
+        La velocidad del bus y su ancho determinan cuánta información puede transferirse por ciclo. Si el bus no está diseñado para cargas altas, ocurre una lentitud general del sistema.
+        <br><br>
+
+        <strong>Cómo se reflejó en el sistema:</strong><br>
+        • Disminución en la velocidad del procesamiento de video.<br>
+        • Retrasos en la lectura y escritura de datos.<br>
+        • Interrupciones en la comunicación entre la GPU y la memoria.<br><br>
+
+        <strong>Decisiones de diseño para optimizar el rendimiento:</strong><br>
+        • Utilizar tarjetas en buses de mayor velocidad, como PCI Express x16 para gráficos.<br>
+        • Distribuir los dispositivos en buses diferentes cuando sea posible.<br>
+        • Usar hardware actualizado que permita anchos de banda más altos.<br>
+        • Evitar mezclar dispositivos de alto consumo de datos en el mismo bus.<br><br>
+
+        <strong>Cómo este conocimiento ayuda al desarrollador:</strong><br>
+        Comprender la arquitectura de buses permite diseñar software que haga un uso eficiente del hardware.  
+        Un desarrollador puede identificar cuándo un problema proviene de un cuello de botella físico, optimizar la carga de procesamiento y anticipar incompatibilidades entre dispositivos.
+        <br><br>
+
+        <strong>Herramientas relevantes:</strong><br>
+        • Drivers especializados.<br>
+        • SDKs de comunicación con hardware.<br>
+        • Herramientas de diagnóstico de buses y GPU.<br>
+    </p>
+</section>
+
+<!-- Página 5 -->
+<section id="pagina5" class="page">
+    <h2>Página 5: Reflexiones y Conclusiones</h2>
+<p>
+        El entendimiento de la arquitectura del hardware influye directamente en la calidad y eficiencia del software que se desarrolla. 
+        Cuando un programador conoce cómo funcionan los buses del sistema, las tarjetas de expansión y la manera en que se comunican los componentes internos, puede crear aplicaciones más optimizadas, compatibles y estables. 
+        Este conocimiento permite anticipar cuellos de botella, aprovechar mejor los recursos físicos y evitar errores causados por incompatibilidades.
+        <br><br>
+
+        A nivel personal, comprender la relación entre hardware y software demuestra que ambos mundos están completamente conectados. 
+        Ningún programa funciona de forma aislada: depende de la velocidad del bus, la capacidad de la memoria, el tipo de tarjeta de expansión y las interfaces disponibles. 
+        Esta visión integral permite tomar decisiones más informadas durante el desarrollo, seleccionar correctamente el hardware necesario y diseñar soluciones que interactúen con el sistema de manera eficiente.
+        <br><br>
+
+        En conclusión, dominar estos conceptos no solo mejora la calidad del software, sino que también fortalece la capacidad de resolver problemas reales dentro de un entorno tecnológico, donde la comunicación entre hardware y software es esencial para alcanzar un rendimiento óptimo.
+    </p>
+</section>
+
+<!-- Página 6 -->
+<section id="pagina6" class="page">
+    <h2>Página 6: Referencias Bibliográficas (APA)</h2>
+<ul>
+        <li>EcuRed. (s.f.). <i>Tarjeta de expansión</i>. Recuperado de https://www.ecured.cu/Tarjeta_de_expansi%C3%B3n </li>
+
+        <li>ComputerHoy. (2017). <i>Qué es un cuello de botella en el PC y cómo evitarlo</i>. Recuperado de 
+        https://computerhoy.20minutos.es/noticias/hardware/que-es-cuello-botella-pc-como-evitarlo-79447 </li>
+
+        <li>YouTube. (2024). <i>Tipos de tarjetas de vídeo para ordenadores</i> [Transcripción del video]. 
+        https://youtu.be/ZUZHhTUtBkY </li>
+    </ul>
+</section>
+</main>
+
+<footer>
+    © 2025 Blog Académico – Alexandra De Gracia
+</footer>
+
+<script>
+    // Mostrar la página solicitada (maneja la clase .active)
+    function mostrarPagina(id) {
+        // quitar active de todas las páginas
+        document.querySelectorAll('.page').forEach(sec => {
+            sec.classList.remove('active');
+        });
+
+        // buscar y activar la página solicitada (si existe)
+        const el = document.getElementById(id);
+        if (el && el.classList.contains('page')) {
+            el.classList.add('active');
+            // Scroll suave al inicio del main (útil si nav está sticky)
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    // Mostrar la primera al cargar
+    mostrarPagina('pagina1');
+</script>
+
+</body>
+</html>
